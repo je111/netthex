@@ -1,0 +1,189 @@
+/* Welcome Page Styles */
+
+.welcome-container {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background:
+    radial-gradient(circle at top left, rgba(74, 144, 226, 0.18), transparent 24%),
+    radial-gradient(circle at 85% 16%, rgba(15, 118, 110, 0.14), transparent 22%),
+    linear-gradient(160deg, #f7fbff 0%, #eef4ff 48%, #f8fcff 100%);
+}
+
+.welcome-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  max-width: 600px;
+  width: 100%;
+  gap: 2rem;
+  text-align: center;
+}
+
+/* Loader */
+.welcome-loader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 120px;
+  height: 120px;
+  margin-bottom: 1rem;
+}
+
+.spinner {
+  width: 80px;
+  height: 80px;
+  border: 4px solid rgba(30, 99, 233, 0.2);
+  border-top-color: #1e63e9;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Welcome Message */
+.welcome-message {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  animation: slideUp 0.8s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.welcome-title {
+  margin: 0;
+  color: #0f172a;
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.welcome-subtitle {
+  margin: 0;
+  color: #1e63e9;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.welcome-text {
+  margin: 0;
+  color: #64748b;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* Progress Bar */
+.welcome-progress {
+  width: 100%;
+  max-width: 300px;
+  height: 4px;
+  border-radius: 2px;
+  background: #e2e8f0;
+  overflow: hidden;
+  margin-top: 1.5rem;
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #1e63e9 0%, #0ea5e9 100%);
+  border-radius: 2px;
+  animation: progress 3s ease-in-out forwards;
+}
+
+@keyframes progress {
+  0% {
+    width: 0%;
+  }
+  50% {
+    width: 85%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .welcome-container {
+    padding: 1.5rem;
+  }
+
+  .welcome-content {
+    gap: 1.5rem;
+  }
+
+  .welcome-loader {
+    width: 100px;
+    height: 100px;
+    margin-bottom: 0.5rem;
+  }
+
+  .spinner {
+    width: 60px;
+    height: 60px;
+  }
+
+  .welcome-title {
+    font-size: clamp(1.5rem, 4vw, 2.2rem);
+  }
+
+  .welcome-subtitle {
+    font-size: 1.1rem;
+  }
+
+  .welcome-text {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .welcome-container {
+    padding: 1rem;
+  }
+
+  .welcome-content {
+    gap: 1rem;
+  }
+
+  .welcome-loader {
+    width: 80px;
+    height: 80px;
+  }
+
+  .spinner {
+    width: 50px;
+    height: 50px;
+    border-width: 3px;
+  }
+
+  .welcome-title {
+    font-size: 1.5rem;
+  }
+
+  .welcome-subtitle {
+    font-size: 1rem;
+  }
+
+  .welcome-text {
+    font-size: 0.9rem;
+  }
+}
